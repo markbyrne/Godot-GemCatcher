@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://ute3e70c3r03"]
+
+[ext_resource type="Texture2D" uid="uid://cnqfpeprolvxa" path="res://assets/GameBg.png" id="1_iukft"]
+[ext_resource type="Script" uid="uid://bny5sfdfr8cfk" path="res://Scenes/Game/Game.gd" id="1_y3kpf"]
+[ext_resource type="PackedScene" uid="uid://bu3sm6sx1qjbm" path="res://Scenes/Paddle/Paddle.tscn" id="2_gl6un"]
+[ext_resource type="AudioStream" uid="uid://caho3fy5c8psa" path="res://assets/bgm_action_5.mp3" id="4_ln2h6"]
+[ext_resource type="AudioStream" uid="uid://bmf86on0h3viw" path="res://assets/spell1_0.wav" id="5_y3kpf"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_y3kpf")
+
+[node name="GameBg" type="Sprite2D" parent="."]
+texture = ExtResource("1_iukft")
+centered = false
+
+[node name="Paddle" parent="." instance=ExtResource("2_gl6un")]
+unique_name_in_owner = true
+position = Vector2(960, 990)
+
+[node name="GameTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 2.0
+autostart = true
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_ln2h6")
+volume_db = -15.0
+autoplay = true
+
+[node name="ScoreSound" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("5_y3kpf")
+
+[node name="ScoreBoard" type="Label" parent="."]
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 150.0
+offset_bottom = 119.0
+theme_override_colors/font_color = Color(0.906632, 0.368068, 0.678107, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 50
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="Paddle" to="." method="_on_paddle_area_entered"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_timer_timeout"]
